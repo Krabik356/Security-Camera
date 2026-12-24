@@ -3,6 +3,8 @@ import envs
 import asyncio
 import sys
 import selectors
+from messages import messages, languages
+import markups
 from telebot.async_telebot import AsyncTeleBot
 
 env = envs.get_envs()
@@ -18,20 +20,34 @@ async def start(message):
 
     async with pool.connection() as conn:
         result = await database.find_user(conn, user_id)
+
         if not result:
-            #SEND MESSAGE ABOUT CHOICE
-            await bot.send_message(message.from_user.id, "")
+            await database.add_user(conn, user_id, user_name)
+            await bot.send_message(message.from_user.id, messages["en"]["start"], parse_mode="Markdown")
+            await bot.send_message(message.from_user.id, messages["en"]["language"], parse_mode="Markdown")
+            await bot.send_message(message.from_user.id, messages["en"]["language_markup"], reply_markup=markups.language_markup("en"), parse_mode="Markdown")
             return
 
-        state = await database.get_users_state(user_id)
+        state = await database.get_users_state(conn, user_id)
+        language = await database.get_users_language(conn, user_id)
         if state == "work":
-            #SEND MESSAGE ABOUT SUCCESSFUL RETURNING
+            await bot.send_message(message.from_user.id, messages[language]["returning"], parse_mode="Markdown")
+            await bot.send_message(message.from_user.id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
             return
 
-        await database.change_users_state(user_id, "choice")
-        #SEND MESSAGE ABOUT CHOICE
+        await database.change_users_state(conn, user_id, "choice")
+        await bot.send_message(message.from_user.id, messages[language]["choice"], parse_mode="Markdown")
+        await bot.send_message(message.from_user.id, messages[language]["choice_markup"], reply_markup=markups.choice_markup(language), parse_mode="Markdown")
 
+@bot.callback_query_handler()
+async def calls(call):
+    user_id = call.from_user.id
+    data = call.data
 
+    async with pool.connection() as conn:
+        if data in languages.keys():
+            await database.change_users_language(conn, user_id, languages[data])
+            #MESSAGE ABOUT SUCCESS
 
 
 async def main():
