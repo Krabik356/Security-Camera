@@ -21,7 +21,8 @@ async def find_user(conn, user_id):
 
 async def get_users_state(conn, user_id):
     async with conn.cursor() as cur:
-        state = (await cur.execute("SELECT state FROM users WHERE id=%s", user_id))[0]
+        await cur.execute("SELECT state FROM users WHERE id=%s", user_id)
+        state = (await cur.fetchone())[0]
         return state
 
 async def add_user(conn, user_id, name):
@@ -34,7 +35,8 @@ async def change_users_state(conn, user_id, state):
 
 async def get_users_language(conn, user_id):
     async with conn.cursor() as cur:
-        language = (await cur.execute("SELECT language FROM users WHERE id=%s"))[0]
+        await cur.execute("SELECT language FROM users WHERE id=%s", (user_id,))
+        language = (await cur.fetchone())[0]
         return language
 
 async def change_users_language(conn, user_id, language):

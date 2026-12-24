@@ -41,13 +41,17 @@ async def start(message):
 
 @bot.callback_query_handler()
 async def calls(call):
+    await bot.answer_callback_query(call.id)
     user_id = call.from_user.id
     data = call.data
 
     async with pool.connection() as conn:
         if data in languages.keys():
             await database.change_users_language(conn, user_id, languages[data])
-            #MESSAGE ABOUT SUCCESS
+            await database.change_users_state(conn, user_id, "choice")
+            language = await database.get_users_language(conn, user_id)
+            await bot.send_message(call.from_user.id, messages[language]["language_success"], parse_mode="Markdown")
+            #MOVE TO CHOICE
 
 
 async def main():
