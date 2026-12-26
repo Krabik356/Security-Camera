@@ -80,7 +80,9 @@ async def get_cameras_data(conn, camera_id):
         await cur.execute("SELECT * FROM cameras WHERE id=%s", (camera_id,))
         return (await cur.fetchone())
 
-
+async def set_cameras_working_state(conn, camera_id, is_working):
+    async with conn.cursor() as cur:
+        await cur.execute("UPDATE cameras SET is_working=%s WHERE id=%s", (is_working, camera_id))
 
 
 

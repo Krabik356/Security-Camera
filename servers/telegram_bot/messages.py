@@ -31,6 +31,9 @@ messages = {
         "choice_message": "Будь-ласка, *оберіть* дію *вище* 🔝",
         "manipulations": "*Оберіть* камеру для подальших *маніпуляцій* з нею 🛠️\n_Тут розміщені лише камери, власником яких ви є 🧰._",
         "settings": settings_uk,
+        "camera_not_in_state": "*Гей 🗣️!*\nНа цьому *етапі* ви *не можете* змінювати *стан* камери 🛠️! Щоб *зробити* це *правильно*, *перейдіть* по ланцюжку *налаштувань* ⛓️.",
+        "cameras_start": "Ура 🥳!\nВи успішно *ввімкнули* камеру 📸!",
+        "cameras_stop": "Ура 🧒!\nВи успішно *вимкнули* камеру 📸!",
     },
     "en": { #NOT FINISHED ----------------------
         "start": "*Hello* 😀\nI'm a bot 🤖 *created* to work with your *camera* 📷 to protect your *home*. \n\n*My tasks* ✅:\n 🛠️ Give you convenient *tools* for any *control* of your camera's state,\n ⚠️ *Alert* you to *intrusions* in the camera's field of view,\n 📺 Send you video reports from the camera,\n 🔭 Let you browse older videos from the camera.\n\nI hope we'll *make a great team* 🙃!\n _If any issues come up with the bot or camera, use the /support command to resolve them 🫂._",

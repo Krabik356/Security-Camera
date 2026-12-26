@@ -79,9 +79,45 @@ async def calls(call):
             language = await database.get_users_language(conn, user_id)
             cameras_data = await database.get_cameras_data(conn, camera_id)
 
+            await database.change_users_state(conn, user_id, f'camera:{camera_id}')
             await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
 
+        elif data == "Start":
+            state = await database.get_users_state(conn, user_id)
+            language = await database.get_users_language(conn, user_id)
+            if "camera" not in state:
+                await bot.send_message(user_id, messages[language]["camera_not_in_state"], parse_mode="Markdown")
+                return
 
+            camera_id = state.split(":")[1]
+            await database.set_cameras_working_state(conn, camera_id, True)
+
+            await bot.send_message(user_id, messages[language]["cameras_start"], parse_mode="Markdown")
+
+            cameras_data = await database.get_cameras_data(conn, camera_id)
+            await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
+
+        elif data == "Stop":
+            state = await database.get_users_state(conn, user_id)
+            language = await database.get_users_language(conn, user_id)
+            if "camera" not in state:
+                await bot.send_message(user_id, messages[language]["camera_not_in_state"], parse_mode="Markdown")
+                return
+
+            camera_id = state.split(":")[1]
+            await database.set_cameras_working_state(conn, camera_id, False)
+
+            await bot.send_message(user_id, messages[language]["cameras_stop"], parse_mode="Markdown")
+
+            cameras_data = await database.get_cameras_data(conn, camera_id)
+            await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
+
+        elif data == "Change_name":
+            pass
+        elif data == "Change_name":
+            pass
+        elif data == "Menu":
+            pass
 
 @bot.message_handler()
 async def msgs(message):
