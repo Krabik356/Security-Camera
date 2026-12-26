@@ -69,6 +69,20 @@ async def calls(call):
             await database.change_users_state(conn, user_id, "join_id")
             await bot.send_message(user_id, messages[language]["join_id"], parse_mode="Markdown")
 
+        elif data == "Manipulations":
+            language = await database.get_users_language(conn, user_id)
+
+            await bot.send_message(user_id, messages[language]["manipulations"], parse_mode="Markdown", reply_markup=(await markups.manipulations_markup(conn, user_id, language)))
+
+        elif "Camera" in data:
+            camera_id = data.split(":")[1]
+            language = await database.get_users_language(conn, user_id)
+            cameras_data = await database.get_cameras_data(conn, camera_id)
+
+            await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
+
+
+
 @bot.message_handler()
 async def msgs(message):
     user_id = message.from_user.id

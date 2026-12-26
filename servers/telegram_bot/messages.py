@@ -3,6 +3,9 @@ languages = {
     "English": "en"
 }
 
+def settings_uk(camera_id, name, password, is_working, user_id):
+    return f'*Налаштування камери 📷*\n\n 🤫 Айді - {camera_id}\n 🫵 Ім\'я - {name}\n 🤐 Пароль - {password}\n 🖋️ Чи працює - {"так" if is_working else "ні"}\n 🥸 Власник - {user_id}\n\n *Оберіть* дію, яку б хотіли *виконати* по відношеню до цієї *камери* 🫳:'
+
 messages = {
     "ukr": {
         "start": "*Вітаю* 😀\nЯ бот 🤖, *створенний* для кооперації з вашою *камерою* 📷 для захисту *оселі*. \n\n*Мої задачі* ✅:\n 🛠️ Надати вам зручні *інструменти* для будь-якого *маніпулювання* станом вашрї камери,\n ⚠️ *Оповіщати* вас про *вторгнення* в поле зору камери,\n 📺 Надсилати вам відео-звіт з камери,\n 🔭 Дати вам можливість переглядати старі відео з камери.\n\nСподіваюсь, ми *спрацюємось* 🙃!\n _У випадку виникнення будь-яких негараздів з роботою бота/камери, використайте команду /support для їх вирішення 🫂._",
@@ -26,6 +29,8 @@ messages = {
         "join_success": "*Ура 😁!*\nВи *успішно* приєднались до камери! Тепер ви можете *дізнаватись* її *стан* (ввімкнена/вимкнена), *отримувати* сповіщення про *активацію*, *дивитись* записані з неї *відео* 🔭.",
         "language_message": "Будь-ласка, *оберіть* мову моїх *відповідей* в меню *вище* 🔝",
         "choice_message": "Будь-ласка, *оберіть* дію *вище* 🔝",
+        "manipulations": "*Оберіть* камеру для подальших *маніпуляцій* з нею 🛠️\n_Тут розміщені лише камери, власником яких ви є 🧰._",
+        "settings": settings_uk,
     },
     "en": { #NOT FINISHED ----------------------
         "start": "*Hello* 😀\nI'm a bot 🤖 *created* to work with your *camera* 📷 to protect your *home*. \n\n*My tasks* ✅:\n 🛠️ Give you convenient *tools* for any *control* of your camera's state,\n ⚠️ *Alert* you to *intrusions* in the camera's field of view,\n 📺 Send you video reports from the camera,\n 🔭 Let you browse older videos from the camera.\n\nI hope we'll *make a great team* 🙃!\n _If any issues come up with the bot or camera, use the /support command to resolve them 🫂._",
@@ -53,7 +58,19 @@ markups = {
             "Videos": "Відео з камер 📺",
             "Manipulations": "Маніпуляції з камерами 📷",
             "Support": "Підтримка 🫂"
-        }
+        },
+        "manipulations": {
+            "menu": "Меню"
+        },
+        "settings": {
+            "start": "Старт",
+            "stop": "Стоп",
+            "change_name": "Змінити ім'я",
+            "change_password": "Змінити пароль",
+            "videos": "Відео",
+            "delete": "Видалити",
+            "menu": "Меню",
+        },
     },
     "en": {
         "languages": {

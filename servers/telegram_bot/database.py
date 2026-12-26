@@ -1,5 +1,6 @@
 import psycopg
 from psycopg_pool import AsyncConnectionPool
+from psycopg.rows import dict_row
 
 def get_pool(min_size, max_size, dbname, user, password):
     return AsyncConnectionPool(
@@ -73,3 +74,20 @@ async def join_camera(conn, camera_id, password, user_id):
 
         await cur.execute("INSERT INTO relationships(camera_id, user_id) VALUES(%s, %s)", (camera_id, user_id))
         return True
+
+async def get_cameras_data(conn, camera_id):
+    async with conn.cursor(row_factory=dict_row) as cur:
+        await cur.execute("SELECT * FROM cameras WHERE id=%s", (camera_id,))
+        return (await cur.fetchone())
+
+
+
+
+
+
+
+
+
+
+
+
