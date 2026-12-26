@@ -92,7 +92,9 @@ async def change_cameras_password(conn, camera_id, password):
     async with conn.cursor() as cur:
         await cur.execute("UPDATE cameras SET password=%s WHERE id=%s", (password, camera_id))
 
-
+async def delete_camera(conn, camera_id):
+    async with conn.cursor() as cur:
+        await cur.execute("DELETE FROM cameras WHERE id=%s", (camera_id,))
 
 
 

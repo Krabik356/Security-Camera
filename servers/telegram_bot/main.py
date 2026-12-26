@@ -41,6 +41,15 @@ async def start(message):
         await bot.send_message(user_id, messages[language]["choice"], parse_mode="Markdown")
         await bot.send_message(user_id, messages[language]["choice_markup"], reply_markup=markups.choice_markup(language), parse_mode="Markdown")
 
+@bot.message_handler(commands=["menu"])
+async def menu(message):
+    user_id = message.from_user.id
+    async with pool.connection() as conn:
+        language = await database.get_users_language(conn, user_id)
+
+        await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
+        await database.change_users_state(conn, user_id, "work")
+
 @bot.callback_query_handler()
 async def calls(call):
     await bot.answer_callback_query(call.id)
@@ -138,6 +147,13 @@ async def calls(call):
             language = await database.get_users_language(conn, user_id)
             await database.change_users_state(conn, user_id, "work")
             await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
+
+        elif data == "Videos":
+            pass
+
+        elif data == "Delete":
+            pass
+
 
 @bot.message_handler()
 async def msgs(message):
