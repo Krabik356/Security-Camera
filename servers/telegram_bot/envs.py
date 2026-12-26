@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 
-env_names = ["TG_TOKEN", "DB_NAME", "DB_USER", "DB_PASSWORD"]
+env_names = ["TG_TOKEN", "DB_NAME", "DB_USER", "DB_PASSWORD", "OPENROUTER_TOKEN", "JOKE_MODEL"]
 
 def get_envs():
     load_dotenv()

@@ -5,12 +5,14 @@ import sys
 import selectors
 from messages import messages, languages
 import markups
+import http_client
 from telebot.async_telebot import AsyncTeleBot
 
 env = envs.get_envs()
 print(env)
 bot = AsyncTeleBot(env["TG_TOKEN"])
 pool = database.get_pool(2, 10, env["DB_NAME"], env["DB_USER"], env["DB_PASSWORD"])
+client = http_client.getClient(env["OPENROUTER_TOKEN"])
 
 
 @bot.message_handler(commands=["start"])
@@ -144,7 +146,11 @@ async def msgs(message):
             await database.change_users_state(conn, user_id, "work")
 
         elif state == "work":
-            pass
+            text = message.text
+            joke = await http_client.getJoke(client, env["JOKE_MODEL"], language, text)
+            if joke != False:
+                await bot.send_message(user_id, joke, parse_mode="Markdown")
+
         else:
             pass
 
