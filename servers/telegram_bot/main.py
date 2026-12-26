@@ -23,21 +23,21 @@ async def start(message):
 
         if not result:
             await database.add_user(conn, user_id, user_name)
-            await bot.send_message(message.from_user.id, messages["en"]["start"], parse_mode="Markdown")
-            await bot.send_message(message.from_user.id, messages["en"]["language"], parse_mode="Markdown")
-            await bot.send_message(message.from_user.id, messages["en"]["language_markup"], reply_markup=markups.language_markup("en"), parse_mode="Markdown")
+            await bot.send_message(user_id, messages["en"]["start"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages["en"]["language"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages["en"]["language_markup"], reply_markup=markups.language_markup("en"), parse_mode="Markdown")
             return
 
         state = await database.get_users_state(conn, user_id)
         language = await database.get_users_language(conn, user_id)
         if state == "work":
-            await bot.send_message(message.from_user.id, messages[language]["returning"], parse_mode="Markdown")
-            await bot.send_message(message.from_user.id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
+            await bot.send_message(user_id, messages[language]["returning"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
             return
 
         await database.change_users_state(conn, user_id, "choice")
-        await bot.send_message(message.from_user.id, messages[language]["choice"], parse_mode="Markdown")
-        await bot.send_message(message.from_user.id, messages[language]["choice_markup"], reply_markup=markups.choice_markup(language), parse_mode="Markdown")
+        await bot.send_message(user_id, messages[language]["choice"], parse_mode="Markdown")
+        await bot.send_message(user_id, messages[language]["choice_markup"], reply_markup=markups.choice_markup(language), parse_mode="Markdown")
 
 @bot.callback_query_handler()
 async def calls(call):
@@ -48,10 +48,105 @@ async def calls(call):
     async with pool.connection() as conn:
         if data in languages.keys():
             await database.change_users_language(conn, user_id, languages[data])
-            await database.change_users_state(conn, user_id, "choice")
             language = await database.get_users_language(conn, user_id)
             await bot.send_message(call.from_user.id, messages[language]["language_success"], parse_mode="Markdown")
-            #MOVE TO CHOICE
+
+            await database.change_users_state(conn, user_id, "choice")
+            await bot.send_message(user_id, messages[language]["choice"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages[language]["choice_markup"], reply_markup=markups.choice_markup(language), parse_mode="Markdown")
+
+        elif data == "Add":
+            language = await database.get_users_language(conn, user_id)
+
+            await database.change_users_state(conn, user_id, "add_id")
+            await bot.send_message(user_id, messages[language]["add_id"], parse_mode="Markdown")
+
+        elif data == "Join":
+            pass
+
+@bot.message_handler()
+async def msgs(message):
+    user_id = message.from_user.id
+    user_name = message.from_user.username
+
+    async with pool.connection() as conn:
+        result = await database.find_user(conn, user_id)
+        if not result:
+            await database.add_user(conn, user_id, user_name)
+            await bot.send_message(user_id, messages["en"]["start"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages["en"]["language"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages["en"]["language_markup"], reply_markup=markups.language_markup("en"), parse_mode="Markdown")
+            return
+
+        language = await database.get_users_language(conn, user_id)
+        state = await database.get_users_state(conn, user_id)
+
+        if state == "language":
+            pass
+        elif state == "choice":
+            pass
+        elif state == "add_id":
+            cameras_id = message.text
+            print(cameras_id)
+            if not cameras_id.isdigit():
+                await bot.send_message(user_id, messages[language]["invalid_id"], parse_mode="Markdown")
+                return
+
+            is_ok = await database.find_free_camera(conn, cameras_id)
+            if not is_ok:
+                await bot.send_message(user_id, messages[language]["add_find_error"], parse_mode="Markdown")
+                return
+
+            await database.change_users_state(conn, user_id, f'add_password:{cameras_id}')
+            await bot.send_message(user_id, messages[language]["add_password"], parse_mode="Markdown")
+
+        elif "add_password" in state:
+            cameras_id = state.split(":")[1]
+            password = message.text
+            if len(password) > 50:
+                await bot.send_message(user_id, messages[language]["invalid_password"], parse_mode="Markdown")
+                return
+
+            await database.register_camera(conn, cameras_id, user_id, password)
+            await bot.send_message(user_id, messages[language]["add_success"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
+            await database.change_users_state(conn, user_id, "work")
+
+        elif state == "join_id":
+            cameras_id = message.text
+            print(cameras_id)
+            if not cameras_id.isdigit():
+                await bot.send_message(user_id, messages[language]["invalid_id"], parse_mode="Markdown")
+                return
+
+            is_ok = await database.find_camera(conn, cameras_id)
+            if not is_ok:
+                await bot.send_message(user_id, messages[language]["join_find_error"], parse_mode="Markdown")
+                return
+
+            await database.change_users_state(conn, user_id, f'join_password:{cameras_id}')
+            await bot.send_message(user_id, messages[language]["join_password"], parse_mode="Markdown")
+
+        elif state == "join_password":
+            cameras_id = state.split(":")[1]
+            password = message.text
+            if len(password) > 50:
+                await bot.send_message(user_id, messages[language]["invalid_password"], parse_mode="Markdown")
+                return
+
+            is_ok = await database.join_camera(conn, cameras_id, password, user_id)
+            if not is_ok:
+                await bot.send_message(user_id, messages[language]["join_fail"], parse_mode="Markdown")
+                return
+
+            await bot.send_message(user_id, messages[language]["join_success"], parse_mode="Markdown")
+            await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
+            await database.change_users_state(conn, user_id, "work")
+
+        elif state == "work":
+            pass
+        else:
+            pass
 
 
 async def main():

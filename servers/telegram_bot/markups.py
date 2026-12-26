@@ -17,7 +17,38 @@ def language_markup(language):
     return markup
 
 def choice_markup(language):
-    pass
+    markup = InlineKeyboardMarkup()
+    button_add = InlineKeyboardButton(text=markups[language]["choice"]["Add"], callback_data="Add")
+    button_join = InlineKeyboardButton(text=markups[language]["choice"]["Join"], callback_data="Join")
+    markup.row(button_add)
+    markup.row(button_join)
+
+    return markup
 
 def main_markup(language):
-    pass
+    markup = InlineKeyboardMarkup()
+    button_videos = InlineKeyboardButton(text=markups[language]["main"]["Videos"], callback_data="Videos")
+    button_manipulations = InlineKeyboardButton(text=markups[language]["main"]["Manipulations"], callback_data="Manipulations")
+    button_support = InlineKeyboardButton(text=markups[language]["main"]["Support"], callback_data="Support")
+    markup.row(button_videos)
+    markup.row(button_manipulations)
+    markup.row(button_support)
+
+    return markup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -11,10 +11,20 @@ messages = {
         "choice": "Тепер ви можете *під'єднатись* 🔌 до вже зареєстрованної і *працюючої* камери, або ж *зареєструвати* ⌨️ свою нову *камеру* 📲.",
         "main_markup": "Головне меню 💡\n_Для подальшого виклику, використовуйте команду /menu_",
         "language_markup": "Оберіть мову 🗣️",
-        "choice_markup": "*Зареєструйте* нову *камеру* 📷 або *підплючіться* до працюючої 🔨",
-        "language_success": "*Ура* 👏!\nВи успішно *встановили* свою мову! Сподіваємось, надалі, вам так буде *зручніше* 🙃"
+        "choice_markup": "*Зареєструйте* нову *камеру* 📷 або *підключіться* до вже працюючої 🔨",
+        "language_success": "*Ура* 👏!\nВи успішно *встановили* свою мову! Сподіваємось, надалі, вам так буде *зручніше* 🙃",
+        "add_id": "Ви *успішно* почати процес *реєстрації* вашої *камери* 📷. \nЗнизу на її основі написаний *айді*, будь-ласка, надайте його ⌨️:",
+        "add_find_error": "*Помилка 🚨!*\nКамери з цим айді *не існує* або вона вже *зареєстрована* 😟...\n_Будь ласка, перевірте айді камери ще раз 📃._",
+        "add_password": "*Чудово 😄!*\nКамера з вашим айді *знайдена* і ще *не зареєстрована*. Для завершення реєстрації, будь-ласка, *напишіт*ь пароль для камери ⌨️:",
+        "invalid_password": "*О, ні 😟...*\n Ваш *пароль* занадто *довгий*, напишіть пароль до *50-ти* символів 🪷.",
+        "add_success": "*Ураа 👏!*\nВи успішно *зареєстрували* камеру! Тепер ви, будучи її *власником*, можете нею *керувати*, *дивитись* записані нею відео та *отримувати* сповіщення про активацію 📌.",
+        "invalid_id": "*О, ні 😟...*\nВи вписали *невалідний* айді. Він має *складатись* лише з *цифр* 🔢!",
+        "join_find_error": "*Помилка 🚨!*\nКамери з цим айді *не існує* або вона ще *не зареєстрована* 😟...\n_Будь ласка, перевірте айді камери ще раз 📃._",
+        "join_password": "*Чудово 😄!*\nКамера з вашим айді *знайдена* і вже *зареєстрована*. Для завершення реєстрації, будь-ласка, *напишіть* пароль від камери ⌨️:",
+        "join_fail": "*Шкода 😢...*\nСхоже, ви вписали *не правильний* пароль від камери... Будь-ласка, *перевірте* його ще раз ☝️.",
+        "join_success": "*Ура 😁!*\nВи *успішно* приєднались до камери! Тепер ви можете *дізнаватись* її *стан* (ввімкнена/вимкнена), *отримувати* сповіщення про *активацію*, *дивитись* записані з неї *відео* 🔭.",
     },
-    "en": {
+    "en": { #NOT FINISHED ----------------------
         "start": "*Hello* 😀\nI'm a bot 🤖 *created* to work with your *camera* 📷 to protect your *home*. \n\n*My tasks* ✅:\n 🛠️ Give you convenient *tools* for any *control* of your camera's state,\n ⚠️ *Alert* you to *intrusions* in the camera's field of view,\n 📺 Send you video reports from the camera,\n 🔭 Let you browse older videos from the camera.\n\nI hope we'll *make a great team* 🙃!\n _If any issues come up with the bot or camera, use the /support command to resolve them 🫂._",
         "language": "To *improve* your user *experience*, I recommend choosing the *language* for my replies 💬.",
         "returning": "*Hooray* 🥳\nYou're *back*! Now you can *use* your *camera's* features to the *fullest* again 📷.",
@@ -31,12 +41,30 @@ markups = {
         "languages": {
             "Ukrainian": "Українська 🇺🇦",
             "English": "Англійська 🇺🇸"
+        },
+        "choice": {
+            "Add": "Зареєструвати нову камеру ➕",
+            "Join": "Приєднатись до камери 🔌"
+        },
+        "main": {
+            "Videos": "Відео з камер 📺",
+            "Manipulations": "Маніпуляції з камерами 📷",
+            "Support": "Підтримка 🫂"
         }
     },
     "en": {
         "languages": {
             "Ukrainian": "Ukrainian 🇺🇦",
             "English": "English 🇺🇸",
+        },
+        "choice": {
+            "Add": "Register a new camera ➕",
+            "Join": "Join a camera 🔌"
+        },
+        "main": {
+            "Videos": "Camera videos 📺",
+            "Manipulations": "Camera controls 📷",
+            "Support": "Support 🫂"
         }
     },
 }
