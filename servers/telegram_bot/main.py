@@ -64,7 +64,10 @@ async def calls(call):
             await bot.send_message(user_id, messages[language]["add_id"], parse_mode="Markdown")
 
         elif data == "Join":
-            pass
+            language = await database.get_users_language(conn, user_id)
+
+            await database.change_users_state(conn, user_id, "join_id")
+            await bot.send_message(user_id, messages[language]["join_id"], parse_mode="Markdown")
 
 @bot.message_handler()
 async def msgs(message):
@@ -84,9 +87,11 @@ async def msgs(message):
         state = await database.get_users_state(conn, user_id)
 
         if state == "language":
-            pass
+            await bot.send_message(user_id, messages[language]["language_message"], parse_mode="Markdown")
+            return
         elif state == "choice":
-            pass
+            await bot.send_message(user_id, messages[language]["choice_message"], parse_mode="Markdown")
+            return
         elif state == "add_id":
             cameras_id = message.text
             print(cameras_id)
@@ -129,7 +134,7 @@ async def msgs(message):
             await database.change_users_state(conn, user_id, f'join_password:{cameras_id}')
             await bot.send_message(user_id, messages[language]["join_password"], parse_mode="Markdown")
 
-        elif state == "join_password":
+        elif "join_password" in state:
             cameras_id = state.split(":")[1]
             password = message.text
             if len(password) > 50:
@@ -165,4 +170,5 @@ if sys.platform == "win32":
             return asyncio.SelectorEventLoop(selectors.SelectSelector())
 
         asyncio.run(main(), loop_factory=selector_loop_factory)
-asyncio.run(main())
+else:
+    asyncio.run(main())

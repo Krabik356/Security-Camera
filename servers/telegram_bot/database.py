@@ -62,12 +62,12 @@ async def register_camera(conn, camera_id, owner_id, password):
 
 async def find_camera(conn, camera_id):
     async with conn.cursor() as cur:
-        await cur.execute("SELECT EXISTS(SELECT TRUE FROM cameras WHERE id=%s", (camera_id,))
+        await cur.execute("SELECT EXISTS(SELECT TRUE FROM cameras WHERE id=%s)", (camera_id,))
         return (await cur.fetchone())[0]
 
 async def join_camera(conn, camera_id, password, user_id):
     async with conn.cursor() as cur:
-        await cur.execute("SELECT EXISTS(SELECT TRUE FROM cameras WHERE id=%s, password=%s)", (camera_id, password))
+        await cur.execute("SELECT EXISTS(SELECT TRUE FROM cameras WHERE id=%s AND password=%s)", (camera_id, password))
         if not (await cur.fetchone())[0]:
             return False
 
