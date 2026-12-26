@@ -84,7 +84,13 @@ async def set_cameras_working_state(conn, camera_id, is_working):
     async with conn.cursor() as cur:
         await cur.execute("UPDATE cameras SET is_working=%s WHERE id=%s", (is_working, camera_id))
 
+async def change_cameras_name(conn, camera_id, name):
+    async with conn.cursor() as cur:
+        await cur.execute("UPDATE cameras SET name=%s WHERE id=%s", (name, camera_id))
 
+async def change_cameras_password(conn, camera_id, password):
+    async with conn.cursor() as cur:
+        await cur.execute("UPDATE cameras SET password=%s WHERE id=%s", (password, camera_id))
 
 
 

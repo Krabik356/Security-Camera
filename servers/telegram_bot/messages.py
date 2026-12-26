@@ -33,7 +33,12 @@ messages = {
         "settings": settings_uk,
         "camera_not_in_state": "*Гей 🗣️!*\nНа цьому *етапі* ви *не можете* змінювати *стан* камери 🛠️! Щоб *зробити* це *правильно*, *перейдіть* по ланцюжку *налаштувань* ⛓️.",
         "cameras_start": "Ура 🥳!\nВи успішно *ввімкнули* камеру 📸!",
-        "cameras_stop": "Ура 🧒!\nВи успішно *вимкнули* камеру 📸!",
+        "cameras_stop": "Ура 🧒!\nВи успішно *вимкнули* камеру 📷!",
+        "change_cameras_name": "*Напишіть* нове, бажане вами *ім'я* для камери 😇:",
+        "change_cameras_password": "*Напишіть* новий, бажаний вами *пароль* для камери 🤫:",
+        "change_cameras_name_success": "*Чудово 😉!*\nВи успішно *змінили* *ім'я* вашої *камери* 😘.",
+        "change_cameras_password_success": "*Добре 😊!*\nВи успішно *змінили* *пароль* вашої *камери* 😁.",
+        "invalid_cameras_param": "*О, ні 😥...*\nВи *ввели* занадто *довгий* текст. *Максимально допустима* кількість символів - *50*.",
     },
     "en": { #NOT FINISHED ----------------------
         "start": "*Hello* 😀\nI'm a bot 🤖 *created* to work with your *camera* 📷 to protect your *home*. \n\n*My tasks* ✅:\n 🛠️ Give you convenient *tools* for any *control* of your camera's state,\n ⚠️ *Alert* you to *intrusions* in the camera's field of view,\n 📺 Send you video reports from the camera,\n 🔭 Let you browse older videos from the camera.\n\nI hope we'll *make a great team* 🙃!\n _If any issues come up with the bot or camera, use the /support command to resolve them 🫂._",

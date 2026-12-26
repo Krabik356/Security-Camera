@@ -68,8 +68,8 @@ async def cameras_settings(conn, camera_id, language):
 
         start = InlineKeyboardButton(text=f'{markups[language]["settings"]["start"]} 🟢', callback_data="Start")
         stop = InlineKeyboardButton(text=f'{markups[language]["settings"]["stop"]} 🟠', callback_data="Stop")
-        change_name = InlineKeyboardButton(text=f'{markups[language]["settings"]["change_name"]} ✏️', callback_data="ChangeName")
-        change_password = InlineKeyboardButton(text=f'{markups[language]["settings"]["change_password"]} 📝', callback_data="ChangePassword")
+        change_name = InlineKeyboardButton(text=f'{markups[language]["settings"]["change_name"]} ✏️', callback_data="Change_name")
+        change_password = InlineKeyboardButton(text=f'{markups[language]["settings"]["change_password"]} 📝', callback_data="Change_password")
         videos = InlineKeyboardButton(text=f'{markups[language]["settings"]["videos"]} 📺', callback_data="Videos")
         delete = InlineKeyboardButton(text=f'{markups[language]["settings"]["delete"]} 🗑️', callback_data="Delete")
         menu = InlineKeyboardButton(text=f'{markups[language]["settings"]["menu"]} 🔙', callback_data="Menu")

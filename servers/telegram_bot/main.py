@@ -113,11 +113,31 @@ async def calls(call):
             await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
 
         elif data == "Change_name":
-            pass
-        elif data == "Change_name":
-            pass
+            state = await database.get_users_state(conn, user_id)
+            language = await database.get_users_language(conn, user_id)
+            if "camera" not in state:
+                await bot.send_message(user_id, messages[language]["camera_not_in_state"], parse_mode="Markdown")
+                return
+
+            camera_id = state.split(":")[1]
+            await database.change_users_state(conn, user_id, f'change_cameras_name:{camera_id}')
+            await bot.send_message(user_id, messages[language]["change_cameras_name"], parse_mode="Markdown")
+
+        elif data == "Change_password":
+            state = await database.get_users_state(conn, user_id)
+            language = await database.get_users_language(conn, user_id)
+            if "camera" not in state:
+                await bot.send_message(user_id, messages[language]["camera_not_in_state"], parse_mode="Markdown")
+                return
+
+            camera_id = state.split(":")[1]
+            await database.change_users_state(conn, user_id, f'change_cameras_password:{camera_id}')
+            await bot.send_message(user_id, messages[language]["change_cameras_password"], parse_mode="Markdown")
+
         elif data == "Menu":
-            pass
+            language = await database.get_users_language(conn, user_id)
+            await database.change_users_state(conn, user_id, "work")
+            await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
 
 @bot.message_handler()
 async def msgs(message):
@@ -205,6 +225,36 @@ async def msgs(message):
             joke = await http_client.getJoke(client, env["JOKE_MODEL"], language, text)
             if joke != False:
                 await bot.send_message(user_id, joke, parse_mode="Markdown")
+
+        elif "change_cameras_name" in state:
+            language = await database.get_users_language(conn, user_id)
+            camera_id = state.split(":")[1]
+            name = message.text
+
+            if len(name) > 50:
+                await bot.send_message(user_id, messages[language]["invalid_cameras_param"], parse_mode="Markdown")
+                return
+
+            await database.change_cameras_name(conn, camera_id, name)
+            await bot.send_message(user_id, messages[language]["change_cameras_name_success"], parse_mode="Markdown")
+            await database.change_users_state(conn, user_id, f'camera:{camera_id}')
+            cameras_data = await database.get_cameras_data(conn, camera_id)
+            await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
+
+        elif "change_cameras_password" in state:
+            language = await database.get_users_language(conn, user_id)
+            camera_id = state.split(":")[1]
+            password = message.text
+
+            if len(password) > 50:
+                await bot.send_message(user_id, messages[language]["invalid_cameras_param"], parse_mode="Markdown")
+                return
+
+            await database.change_cameras_password(conn, camera_id, password)
+            await bot.send_message(user_id, messages[language]["change_cameras_password_success"], parse_mode="Markdown")
+            await database.change_users_state(conn, user_id, f'camera:{camera_id}')
+            cameras_data = await database.get_cameras_data(conn, camera_id)
+            await bot.send_message(user_id, messages[language]["settings"](camera_id, cameras_data["name"], cameras_data["password"], cameras_data["is_working"], user_id), parse_mode="Markdown", reply_markup=(await markups.cameras_settings(conn, camera_id, language)))
 
         else:
             pass
