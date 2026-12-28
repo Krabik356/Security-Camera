@@ -152,7 +152,17 @@ async def calls(call):
             pass
 
         elif data == "Delete":
-            pass
+            state = await database.get_users_state(conn, user_id)
+            language = await database.get_users_language(conn, user_id)
+            if "camera" not in state:
+                await bot.send_message(user_id, messages[language]["camera_not_in_state"], parse_mode="Markdown")
+                return
+
+            camera_id = state.split(":")[1]
+            await database.delete_camera(conn, camera_id)
+            await bot.send_message(user_id, messages[language]["successful_delete"], parse_mode="Markdown")
+            await database.change_users_state(conn, user_id, "work")
+            await bot.send_message(user_id, messages[language]["main_markup"], reply_markup=markups.main_markup(language), parse_mode="Markdown")
 
 
 @bot.message_handler()

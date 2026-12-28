@@ -39,6 +39,8 @@ messages = {
         "change_cameras_name_success": "*Чудово 😉!*\nВи успішно *змінили* *ім'я* вашої *камери* 😘.",
         "change_cameras_password_success": "*Добре 😊!*\nВи успішно *змінили* *пароль* вашої *камери* 😁.",
         "invalid_cameras_param": "*О, ні 😥...*\nВи *ввели* занадто *довгий* текст. *Максимально допустима* кількість символів - *50*.",
+        "successful_delete": "*Вийшло 😊!*\nВи успішно *видалили* вашу *камеру* 📷.\n_Тепер її можна перезареєструвати 📝._",
+
     },
     "en": { #NOT FINISHED ----------------------
         "start": "*Hello* 😀\nI'm a bot 🤖 *created* to work with your *camera* 📷 to protect your *home*. \n\n*My tasks* ✅:\n 🛠️ Give you convenient *tools* for any *control* of your camera's state,\n ⚠️ *Alert* you to *intrusions* in the camera's field of view,\n 📺 Send you video reports from the camera,\n 🔭 Let you browse older videos from the camera.\n\nI hope we'll *make a great team* 🙃!\n _If any issues come up with the bot or camera, use the /support command to resolve them 🫂._",
@@ -65,7 +67,9 @@ markups = {
         "main": {
             "Videos": "Відео з камер 📺",
             "Manipulations": "Маніпуляції з камерами 📷",
-            "Support": "Підтримка 🫂"
+            "Support": "Підтримка 🫂",
+            "Add": "Зареєструвати нову камеру ➕",
+            "Join": "Приєднатись до камери 🔌"
         },
         "manipulations": {
             "menu": "Меню"
